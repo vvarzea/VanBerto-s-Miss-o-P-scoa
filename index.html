@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>🐣 VanBerto's — Missão Páscoa</title>
+  <link rel="stylesheet" href="pascoa_final.css" />
+</head>
+<body>
+
+  <!-- MODAL INICIAL -->
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <h1>🤖 VanBerto's — Missão Páscoa</h1>
+      <p class="sub"><strong>Professora:</strong> Vanda Várzea</p>
+      <p class="sub">Sequência de VanBerto's e a Missão Internet Segura</p>
+      <p class="desc">
+        O VanBerto's está na floresta da Primavera!<br>
+        Apanha ovos de Páscoa, flores e cestas coloridas.<br>
+        Evita os perigos disfarçados e abre a porta respondendo sobre a Páscoa!
+      </p>
+      <div class="name-row">
+        <label for="playerName">O teu nome:</label>
+        <input type="text" id="playerName" maxlength="20" placeholder="Escreve o teu nome…" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button id="btnStart" class="btn primary">▶ Começar 🐣</button>
+        <button id="btnHow"   class="btn">Como jogar ❓</button>
+        <button id="btnMute"  class="btn">🔊 Som: ON</button>
+      </div>
+      <p class="tiny">
+        PC: ← → para andar · ↑ / Espaço para saltar<br>
+        Tablet/telemóvel: toca nos lados para andar · toque rápido para saltar · tecla H = alto contraste
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL COMO JOGAR -->
+  <div id="howOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🌸 Como jogar</h2>
+      <ul class="list">
+        <li>Apanha os itens: 🥚 🌸 🧺 ✨ ❤️</li>
+        <li>✨ O <strong>ovo dourado</strong> dá super modo (VanBerto's fica maior e protegido!)</li>
+        <li>❤️ O <strong>ovo rosa</strong> dá +1 vida — aparece nos níveis 5, 8, 11, 13 e 15</li>
+        <li>Evita os perigos 🔴 — se tocares, perdes uma vida</li>
+        <li>Chega à porta 🌻 e responde à pergunta para avançar</li>
+      </ul>
+      <button id="btnCloseHow" class="btn primary">OK, vamos lá!</button>
+    </div>
+  </div>
+
+  <!-- MODAL PERGUNTA -->
+  <div id="quizOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🥚 Pergunta da Páscoa ❓</h2>
+      <p id="quizQuestion" class="q"></p>
+      <div id="quizAnswers" class="answers"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <p id="quizExplanation" class="explanation hidden"></p>
+      <button id="btnCloseQuiz" class="btn hidden">Continuar</button>
+    </div>
+  </div>
+
+  <!-- CONTROLOS DO PROFESSOR -->
+  <div id="teacherControls">
+    <button id="btnPause"        class="btn">⏸ Pausa</button>
+    <button id="btnRestartLevel" class="btn">🔄 Nível</button>
+    <button id="btnRestartGame"  class="btn">🔁 Recomeçar</button>
+    <button id="btnPresent"      class="btn">📽️ Apresentação</button>
+  </div>
+
+  <!-- MODAL HISTÓRIA (entre níveis) -->
+  <div id="historyOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🌷 Sabias que…? ❓</h2>
+      <p class="sub"><strong>Tradições da Páscoa e da Primavera</strong></p>
+      <p id="historyText" class="desc"></p>
+      <div class="row">
+        <button id="btnHistory" class="btn primary">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGENDA -->
+  <div id="legend" aria-label="Legenda de ícones">
+    🥚 <small>ovo</small> &nbsp;
+    🌸 <small>flor</small> &nbsp;
+    🧺 <small>cesta</small> &nbsp;
+    ✨ <small>super</small> &nbsp;
+    ❤️ <small>vida</small> &nbsp;
+    🔴 <small>perigo</small>
+  </div>
+
+  <div id="game"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <script src="pascoa_final.js"></script>
+</body>
+</html>
